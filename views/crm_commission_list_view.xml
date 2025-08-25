@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="crm_commission_list_view_list" model="ir.ui.view">
+        <field name="name">crm.commission.list.view.list</field>
+        <field name="model">crm.commission.list</field>
+        <field name="arch" type="xml">
+            <list action="action_order" type="object">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="plan_name"/>
+                <field name="plan_type"/>
+                <field name="commission_amount"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="crm_commission_list_action" model="ir.actions.act_window">
+        <field name="name">CRM Commission List</field>
+        <field name="res_model">crm.commission.list</field>
+        <field name="view_mode">list</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list','sequence': 1, 'view_id': ref('crm_commission_list_view_list')}),
+        ]"/>
+        <field name="help" type="html">
+            <p>create commission</p>
+        </field>
+    </record>
+
+    <record id="crm_commission_list_search" model="ir.ui.view">
+        <field name="name">crm.commission.list.search</field>
+        <field name="model">crm.commission.list</field>
+        <field name="arch" type="xml">
+            <search string="property details">
+                <group expand="1" string="Group By">
+                     <filter string="Sales Person" name="user_id"
+                            context="{'group_by':'user_id','residual_visible':True}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

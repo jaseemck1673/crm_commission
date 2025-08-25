@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="crm_commission_list_view" model="ir.ui.view">
+        <field name="name">crm.commission.list.view</field>
+        <field name="model">crm.commission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="commission_type"/>
+            </list>
+        </field>
+    </record>
+    <!--crm commission Form View -->
+    <record id="crm_commission_form_view" model="ir.ui.view">
+        <field name="name">crm.commission.form.view</field>
+        <field name="model">crm.commission</field>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="oe_highlight" invisible="commission_state not in ('draft')" />
+                     <button name="action_cancel" type="object" string="Cancel" invisible="commission_state in ('draft','cancel')"/>
+                    <button name="action_draft" type="object" string="Set to draft" invisible="commission_state in ('draft')"/>
+                    <field name="commission_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="name" placeholder="Plane name"/>
+                        </h1>
+                    </group>
+                    <group>
+                        <div name="test_div" class="o_row">
+                            <label for="from_date">From date</label>
+                            <field name="from_date" class="oe_inline" style="width:10%%"/>
+                            <span style='font-size:35px;'>&#8594; &#x2063;</span>
+                            <label for="to_date">From date</label>
+                            <field name="to_date" class="oe_inline"/>
+                        </div>
+
+                        <field name="commission_type" widget="radio" options="{'horizontal':'True'}" string="Based on"/>
+                        <field name="revenue_wise_type" invisible="commission_type != 'revenue_wise'"
+                               widget="radio" options="{'horizontal':'True'}"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                    <notebook>
+                        <page string="Product Wise" invisible="commission_type != 'product_wise'"
+                              groups="base.group_user">
+                            <field name="product_wise_ids"  readonly="commission_state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="product_unit_price"/>
+                                    <field name="commission_amount"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Revenue Wise" invisible="commission_type != 'revenue_wise'"
+                              groups="base.group_user">
+                            <field name="revenue_wise_ids">
+                                <list editable="bottom">
+                                    <field name="from_amount"/>
+                                    <field name="to_amount"/>
+                                    <field name="rate"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- crm commission action  -->
+    <record id="crm_commission_action" model="ir.actions.act_window">
+        <field name="name">CRM Commission</field>
+        <field name="res_model">crm.commission</field>
+        <field name="view_mode">form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'form','sequence': 2, 'view_id': ref('crm_commission_form_view')}),
+            Command.create({'view_mode': 'list','sequence': 1, 'view_id': ref('crm_commission_list_view')}),
+        ]"/>
+        <field name="help" type="html">
+            <p>create commission</p>
+        </field>
+    </record>
+    <!--  Filter-->
+    <record id="crm_commission_search" model="ir.ui.view">
+        <field name="name">crm.commission.search</field>
+        <field name="model">crm.commission</field>
+        <field name="arch" type="xml">
+            <search string="property details">
+                <field name="name"/>
+                <filter string="Archived" name="Archived" domain="[('active','!=',True)]"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

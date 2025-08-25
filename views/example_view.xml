@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <record id="example_list_view" model="ir.ui.view">
+        <field name="name">example.list.view</field>
+        <field name="model">example</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                 <field name="tags" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <record id="example_form_view" model="ir.ui.view">
+        <field name="name">example.form.view</field>
+        <field name="model">example</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="" type="object" string="Submit"/>
+                </header>
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </group>
+                    <group>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="tags" widget="many2many_tags"/>
+                    </group>
+                    <notebook>
+                        <page string="Lines" >
+                            <field name="line_ids" >
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="example_view_action" model="ir.actions.act_window">
+        <field name="name">Example Action</field>
+        <field name="res_model">example</field>
+        <field name="view_mode">form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'form','sequence': 2, 'view_id': ref('crm_commission_form_view')}),
+        ]"/>
+    </record>
+</odoo>
